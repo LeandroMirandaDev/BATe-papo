@@ -1,27 +1,44 @@
-# BATe-papo · apoio a profissionais de psicologia (BAT-12)
+# BATe-papo
 
-_(antes chamado Pre-Consulta; por compatibilidade, os caminhos técnicos dos webhooks do n8n ainda usam `pre-consulta/`)_
+Apoio à pré-consulta de psicologia para o burnout ocupacional: a pessoa conta, com as próprias palavras, como o trabalho tem afetado sua saúde e responde ao **BAT-12**; agentes de IA preparam dois documentos para a profissional, um **resumo de pré-consulta** e uma **análise de apoio**. A decisão é sempre da profissional.
 
-**Ferramenta de apoio a profissionais de psicologia** (e de outras áreas da saúde). Antes da consulta, a pessoa conta com as próprias palavras como o trabalho tem afetado sua saúde e responde ao **BAT-12**. Um conjunto de agentes de IA lê o relato, reconhece a linguagem regional e coloquial, calcula os escores, e prepara dois documentos para a profissional: um **resumo de pré-consulta** (descritivo, seguindo a Resolução CFP 06/2019) e uma **análise de apoio** (hipóteses e perguntas para a consulta, com literatura).
+![Python](https://img.shields.io/badge/Python-3.11--3.13-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![Electron](https://img.shields.io/badge/Electron-33-47848F?logo=electron&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C)
+![MCP](https://img.shields.io/badge/MCP-servidor%20e%20cliente-6E56CF)
+![n8n](https://img.shields.io/badge/n8n-EA4B71?logo=n8n&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude-API%20da%20Anthropic-D97757)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 
-> **Não é diagnóstico e não substitui a avaliação da profissional.** O BAT-12 é uma triagem de burnout ocupacional. A conclusão é sempre da profissional responsável, em campo reservado que nenhuma IA preenche. A IA pode errar: tudo o que ela escreve passa por checagens automáticas e deve ser lido com olhar crítico.
+> **Ferramenta de apoio a profissionais de psicologia. Não é diagnóstico e não substitui a avaliação da profissional.** O BAT-12 é uma triagem de burnout ocupacional. A conclusão é sempre da profissional responsável, em campo reservado que nenhuma IA preenche. A IA pode errar: tudo o que ela escreve passa por checagens automáticas e deve ser lido com olhar crítico.
 
-Projeto da Residência IA (PUC-Campinas/Eldorado), grupo PerAI. Roda no computador da profissional, **sem Docker e sem modelos locais**: usa a API da Anthropic para os agentes.
+Projeto da Residência IA (PUC-Campinas/Eldorado), grupo PerAI. Os dados dos exemplos são fictícios. (Antes chamado Pre-Consulta; os caminhos técnicos dos webhooks do n8n ainda usam `pre-consulta/`.)
 
-## O que mudou na versão 4.0
-
-| Antes (3.x) | Agora (4.0) |
+| Resumo de pré-consulta | Agentes trabalhando juntos |
 |---|---|
-| 8 itens escolhidos + rede neural com máscara estimando 4 escores | **BAT-12 aplicado por completo** (12 itens fixos, 3 por dimensão); escore = média dos itens. Sem rede neural, sem estimativa |
-| Orquestrador em código (`if`s) | **LangGraph**: grafo com nós, arestas condicionais e dois laços de revisão |
-| Ferramentas chamadas direto | **MCP**: RAG, léxico regional e PubMed expostos como ferramentas de um servidor MCP |
-| API Google Translate | **Agente tradutor (Claude)** + agente revisor de tradução |
-| PubMed direto | PubMed **via n8n** (fluxo visual), com plano B direto |
-| Ollama (IA local) | **API da Anthropic** (LangChain `ChatAnthropic`) |
-| — | **Análise de linguagem regional, gírias e baixo calão** (léxico + RAG) |
-| Pergunta extra só se o relato fosse vago | Também se a resposta for **totalmente desconexa** da pergunta |
+| ![Resumo de pré-consulta](docs/img/app-resumo-preconsulta.png) | ![Linha do tempo dos agentes](docs/img/app-agentes-linha-do-tempo.png) |
+| Documento descritivo, no formato da Resolução CFP 06/2019 | Segurança, analista, léxico regional e questionário, em ordem |
+
+Mais telas em [`docs/capturas.md`](docs/capturas.md).
+
+## O problema
+
+Antes da consulta, a profissional costuma ter pouco tempo para entender como a pessoa descreve o próprio cansaço, e as respostas a um questionário sozinhas perdem o contexto. Além disso, as pessoas falam do trabalho do jeito delas: "tô no bagaço", "cabeça fritando", "só cumpro tabela", com gírias, regionalismos e até palavrões. Um sistema que trate isso como agressividade ou sintoma interpreta errado.
+
+O BATe-papo organiza essa conversa: reconhece a linguagem regional como **intensidade**, aplica o BAT-12 por completo e entrega à profissional documentos claros, com literatura, sem diagnosticar ninguém.
 
 ## Como funciona
+
+O fluxo tem seis etapas:
+
+1. **Segurança:** uma regra fixa procura sinais claros de risco à vida e interrompe a aplicação. Frases ambíguas ("esse prazo vai me matar") vão para o analista; sem IA, o sistema interrompe por precaução.
+2. **Analista:** lê o relato, reconhece o léxico regional (por MCP) e decide se faz até 2 perguntas extras, quando o relato é vago ou a resposta é totalmente desconexa da pergunta.
+3. **BAT-12:** a pessoa responde aos 12 itens; o escore de cada dimensão é a média de 3 itens, sem rede neural e sem estimativa.
+4. **Grafo LangGraph:** relator, pesquisador, apoio com revisor e tradutor com revisor de tradução, com laços de revisão e texto padrão se a IA falhar.
+5. **Pesquisa e RAG:** artigos recentes do PubMed (por MCP, via n8n) e trechos das normas e da literatura-base entram como fontes numeradas.
+6. **Documentos:** resumo de pré-consulta e análise de apoio, com a conclusão reservada à profissional; o n8n avisa quando ficam prontos ou quando há risco.
 
 ```mermaid
 flowchart LR
@@ -83,27 +100,96 @@ Itens do BAT-12 (numeração do BAT-23 usada no projeto): exaustão BAT1, BAT3, 
 ### Perguntas extras
 No máximo **2** por aplicação, sempre de uma lista aprovada: (1) relato curto, vago ou fora do tema; (2) **resposta totalmente desconexa** da pergunta feita (sem relação com a pergunta nem com o tema: critério objetivo por similaridade, confirmado pelo modelo quando há IA). Instruções escondidas no relato ("ignore as regras...") são separadas e nunca obedecidas: o relato é dado, não comando.
 
-## Instalação e uso
+| Fluxo de pesquisa no PubMed | Fluxo de aviso à profissional |
+|---|---|
+| ![Fluxo Pesquisa PubMed](docs/img/n8n-fluxo-pesquisa-pubmed.png) | ![Fluxo Aviso à profissional](docs/img/n8n-fluxo-aviso-profissional.png) |
+
+As quatro ferramentas MCP, vistas no inspetor:
+
+![Ferramentas MCP](docs/img/mcp-ferramentas.png)
+
+## Pilha
+
+Backend em Python com FastAPI, SQLite, LangChain (`ChatAnthropic`) e LangGraph. Agentes via API da Anthropic (sem Docker e sem modelos locais). RAG em NumPy com `sentence-transformers` (ou TF-IDF). Ferramentas expostas por servidor MCP. Automação com n8n (`npx n8n`). Interface desktop em Electron com React e Vite. Painel técnico em Streamlit.
+
+## Como rodar
 
 Pré-requisitos: **Python 3.11 a 3.13** e **Node.js LTS**. Não precisa de Docker nem de Ollama.
 
-1. **Windows:** dois cliques em `instalar.bat`; depois `iniciar.bat`. **macOS/Linux:** `./instalar.sh`; depois `./iniciar.sh`.
-2. Edite o `.env` (copie de `.env.example`): informe `ANTHROPIC_API_KEY` (console.anthropic.com), o `PIN_PROFISSIONAL` e, se quiser, `NCBI_EMAIL`. Sem a chave, o app funciona com textos padrão do código (sem IA).
-3. (Opcional) n8n: `npx n8n`, importe `n8n/*.json`, publique e use `N8N_ATIVO=sim`.
+### Instalação
 
-Só a API: `uvicorn api.main:app --reload` (documentação em http://127.0.0.1:8000/docs). Painel técnico: `streamlit run painel/app.py`.
+macOS/Linux:
+```bash
+cd BATe-papo
+./instalar.sh
+```
+Windows: dois cliques em `instalar.bat`.
 
-Modelos padrão: `claude-haiku-5-5` (analista, relator, tradução) e `claude-sonnet-5-5` (análise de apoio e revisores); troque no `.env`.
+O instalador cria o `.venv`, instala as bibliotecas e o `desktop/`, copia o `.env.example` para `.env` e roda os testes.
+
+### Configuração
+
+Edite o `.env`:
+```
+ANTHROPIC_API_KEY=sua-chave
+PIN_PROFISSIONAL=1234
+NCBI_EMAIL=seu@email.com
+```
+A chave vem de console.anthropic.com. Sem ela, o app funciona com textos padrão do código (sem IA). `NCBI_EMAIL` é opcional (PubMed). Modelos padrão: `claude-haiku-5-5` (analista, relator, tradução) e `claude-sonnet-5-5` (análise de apoio e revisores); troque no `.env`.
+
+### Aplicativo
+
+macOS/Linux: `./iniciar.sh`. Windows: `iniciar.bat`. O app sobe a API sozinho. Entre como profissional com o PIN do `.env`.
+
+### Só a API
+
+```bash
+source .venv/bin/activate
+uvicorn api.main:app --reload
+```
+A documentação interativa fica em http://127.0.0.1:8000/docs e o estado das integrações em http://127.0.0.1:8000/saude. Painel técnico (opcional): `streamlit run painel/app.py`.
+
+### n8n (opcional)
+
+1. Em outro terminal: `npx n8n` (no Safari, use `N8N_SECURE_COOKIE=false npx n8n`, ou abra no Chrome em http://localhost:5678).
+2. Crie a conta local, importe `n8n/pesquisa_pubmed.json` e `n8n/avisos_profissional.json` ("Import from file") e clique em **Publish** em cada um.
+3. No `.env`, coloque `N8N_ATIVO=sim` e reinicie a API.
+4. Confira com `python scripts/testar_externas.py`.
+
+Passo a passo e regras de privacidade em [`n8n/LEIA-ME.md`](n8n/LEIA-ME.md).
+
+### MCP (explorar as ferramentas)
+
+```bash
+npx @modelcontextprotocol/inspector@latest python -m api.mcp_servidor
+```
+
+## Pontos de extremidade
+
+| Método | Rota | O que faz |
+|---|---|---|
+| GET | `/saude` | Estado do sistema, instrumento, IA e integrações (MCP, n8n) |
+| POST | `/sessoes` | Cria uma aplicação para um código de paciente |
+| POST | `/sessoes/{id}/relato` | Recebe o relato; devolve pergunta extra, o questionário ou o alerta de risco |
+| POST | `/sessoes/{id}/respostas` | Recebe as respostas aos 12 itens do BAT-12 |
+| POST | `/sessoes/{id}/relatorio` | Gera o resumo de pré-consulta |
+| POST | `/sessoes/{id}/analise` | Gera a análise de apoio, com literatura |
+| GET | `/sessoes/{id}/relatorio.html` | Resumo de pré-consulta em HTML |
+| GET | `/sessoes/{id}/analise.html` | Análise de apoio em HTML |
+| GET / PUT | `/sessoes/{id}/conclusao` | Conclusão escrita pela profissional |
+| GET | `/sessoes/{id}/mensagens` | Mensagens trocadas entre os agentes (aba Agentes) |
+| GET | `/atendimentos` | Lista de atendimentos |
+| GET | `/pacientes/{codigo}/historico` | Histórico por código de paciente |
 
 ## Testes
 
 ```bash
-pytest -q tests                       # 53 testes, em modo simulado: não chamam a API nem a internet
-python -m avaliacao.avaliar_linguagem # risco × hipérbole e léxico regional, sem IA
-python scripts/testar_externas.py     # com chaves reais: PubMed (via n8n, se ativo), tradutor Claude, aviso
+pytest -q tests
+python -m avaliacao.avaliar_linguagem
+python scripts/testar_externas.py
 ```
 
-Os testes cobrem BAT-12, grafo (inclusive o laço de revisão), servidor MCP real, cliente n8n (lista branca de campos), tradutor, linguagem regional, risco, perguntas extras e o fluxo completo da API.
+Os testes (`pytest`) rodam em modo simulado: não chamam a API nem a internet. Cobrem BAT-12, grafo (inclusive o laço de revisão), servidor MCP real, cliente n8n (lista branca de campos), tradutor, linguagem regional, risco, perguntas extras e o fluxo completo da API. `avaliar_linguagem` confere risco × hipérbole e o léxico regional sem IA. `testar_externas.py` usa as chaves reais: PubMed (via n8n, se ativo), tradutor Claude e aviso.
 
 ## Privacidade e proteção de dados
 
@@ -120,7 +206,7 @@ Os testes cobrem BAT-12, grafo (inclusive o laço de revisão), servidor MCP rea
 - A IA pode errar ou interpretar mal regionalismos; o léxico cobre só uma parte das expressões.
 - A regra de risco é uma rede de segurança, não um instrumento clínico: não substitui a escuta da profissional.
 - Antes de uso clínico real: validação com psicólogas, revisão do léxico, **relatório de impacto à proteção de dados (RIPD)** e verificação dos requisitos do CFP para instrumentos de avaliação psicológica (consulte o SATEPSI).
-- O fluxo de pesquisa do n8n foi testado com um PubMed simulado (o PubMed real não era acessível no ambiente de desenvolvimento): rode `scripts/testar_externas.py` na sua máquina.
+- Os fluxos do n8n e a pesquisa no PubMed foram conferidos com o n8n local e o PubMed real (`scripts/testar_externas.py`); os resultados dependem da disponibilidade desses serviços.
 - Os testes de interface (React) não foram executados nesta versão (as dependências do `desktop/` não estavam instaladas): rode `npm test` em `desktop/`.
 
 ## Informações legais e referências
@@ -170,3 +256,19 @@ avaliacao/      casos e avaliação de linguagem e risco
 tests/          testes (pytest)
 docs/grafo.md   desenho do grafo (gerado)
 ```
+
+## Próximos passos
+
+- Validar o léxico regional e os textos com psicólogas, incluindo regionalismos de outras partes do país.
+- Elaborar o relatório de impacto à proteção de dados (RIPD) e verificar os requisitos do CFP/SATEPSI antes de qualquer uso clínico.
+- Buscar evidências de validação do BAT-12 e de pontos de corte para o Brasil, hoje provisórios.
+- Rodar e ampliar os testes de interface (React) em `desktop/`.
+- Ampliar a avaliação da detecção de risco e de respostas desconexas com mais casos.
+
+## Autor
+
+Leandro Alves Miranda · Desenvolvedor em formação com foco em IA, automação e segurança.
+
+[LinkedIn](https://www.linkedin.com/in/leandro-alves-miranda-5a4101367) · [GitHub](https://github.com/LeandroMirandaDev)
+
+<!-- Equipe PerAI: adicionar aqui os nomes e perfis dos colegas do grupo. -->
