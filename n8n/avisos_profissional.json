@@ -1,0 +1,207 @@
+{
+  "name": "BATe-papo · Aviso à profissional",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pre-consulta/aviso-profissional",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Webhook aviso",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "pre-consulta-aviso-profissional"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Lista branca: só evento, código do paciente, estado dos documentos e se houve alerta. Nunca texto do relato.\nconst b = $input.first().json.body || {};\nconst EVENTOS = ['documentos_prontos', 'resumo_pronto', 'risco_detectado', 'falha'];\nconst evento = EVENTOS.includes(b.evento) ? b.evento : 'desconhecido';\nconst codigo = String(b.codigo || '').replace(/[^\\w.\\-]/g, '').slice(0, 40);\nconst texto = {\n  documentos_prontos: `BATe-papo: documentos do atendimento ${codigo} prontos para leitura.`,\n  resumo_pronto: `BATe-papo: resumo do atendimento ${codigo} pronto (a análise de apoio ainda está em preparo).`,\n  risco_detectado: `ATENÇÃO — BATe-papo: sinal de risco no atendimento ${codigo}. A aplicação foi interrompida. Abra o sistema.`,\n  falha: `BATe-papo: houve falha na geração dos documentos do atendimento ${codigo}.`,\n  desconhecido: `BATe-papo: evento não reconhecido (${codigo}).`,\n}[evento];\nreturn [{ json: { evento, codigo, urgente: evento === 'risco_detectado', docs_estado: String(b.docs_estado || '').slice(0, 20), mensagem: texto, registrado_em: new Date().toISOString() } }];"
+      },
+      "name": "Montar aviso",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.urgente }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Urgente?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "prioridade",
+              "value": "alta",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "name": "Marcar urgente",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a2",
+              "name": "prioridade",
+              "value": "normal",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "name": "Marcar normal",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "name": "Responder aviso",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        900,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Onde entregar o aviso\nEste fluxo devolve a mensagem pronta. Para entregar de fato, ligue o nó **'Responder aviso'** também a um nó de e-mail (SMTP), Telegram, Slack ou WhatsApp, usando `{{ $json.mensagem }}`. Configure as credenciais no n8n (não ficam neste arquivo).\n\nO sistema só envia: evento, código do paciente e estado. Nunca o relato.",
+        "height": 200,
+        "width": 420
+      },
+      "name": "NOTA: trocar por seu canal",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        660,
+        240
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook aviso": {
+      "main": [
+        [
+          {
+            "node": "Montar aviso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar aviso": {
+      "main": [
+        [
+          {
+            "node": "Urgente?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Urgente?": {
+      "main": [
+        [
+          {
+            "node": "Marcar urgente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marcar normal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcar urgente": {
+      "main": [
+        [
+          {
+            "node": "Responder aviso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcar normal": {
+      "main": [
+        [
+          {
+            "node": "Responder aviso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

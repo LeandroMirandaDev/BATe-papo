@@ -1,0 +1,60 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Criar ambiente Python",
+      "type": "shell",
+      "command": "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt",
+      "windows": {
+        "command": "python -m venv .venv; .venv\\Scripts\\pip install -r requirements.txt"
+      }
+    },
+    {
+      "label": "2. Instalar Electron",
+      "type": "shell",
+      "command": "npm install",
+      "options": {
+        "cwd": "${workspaceFolder}/desktop"
+      }
+    },
+    {
+      "label": "Rodar testes",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m pytest -q tests",
+      "group": "test"
+    },
+    {
+      "label": "Abrir app desktop (sobe a API sozinho)",
+      "type": "shell",
+      "command": "npm start",
+      "options": {
+        "cwd": "${workspaceFolder}/desktop"
+      }
+    },
+    {
+      "label": "Compilar interface",
+      "type": "shell",
+      "command": "npx vite build",
+      "options": {
+        "cwd": "${workspaceFolder}/desktop"
+      }
+    },
+    {
+      "label": "Testar interface (com a API ligada)",
+      "type": "shell",
+      "command": "npm test",
+      "options": {
+        "cwd": "${workspaceFolder}/desktop"
+      },
+      "group": "test"
+    },
+    {
+      "label": "Interface em modo desenvolvimento (Vite + Electron)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/desktop"
+      }
+    }
+  ]
+}

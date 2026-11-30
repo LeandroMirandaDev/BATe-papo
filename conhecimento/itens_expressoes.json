@@ -1,0 +1,34 @@
+{
+  "_aviso": "RASCUNHO para revisão da psicóloga do grupo. Os textos dos itens são resumos (tradução livre) só para busca; no questionário use a versão brasileira validada do BAT (Sinval et al., 2022). As expressões são exemplos de falas do dia a dia que remetem ao item.",
+  "dimensoes": {
+    "Exaustão": "Cansaço físico e mental intenso ligado ao trabalho, com dificuldade de recuperar a energia.",
+    "Distanciamento": "Afastamento mental do trabalho: falta de entusiasmo, indiferença, aversão ou cinismo.",
+    "Cognitivo": "Prejuízos de atenção, memória e concentração no trabalho, com aumento de erros.",
+    "Emocional": "Dificuldade de controlar emoções no trabalho: irritabilidade, reações exageradas, tristeza sem motivo claro."
+  },
+  "itens": [
+    {"id": "BAT1", "dimensao": "Exaustão", "texto": "No trabalho, sinto-me mentalmente exausto(a).", "expressoes": ["minha cabeça não aguenta mais", "estou esgotado mentalmente", "mente cansada o tempo todo"]},
+    {"id": "BAT2", "dimensao": "Exaustão", "texto": "Tudo o que faço no trabalho exige muito esforço.", "expressoes": ["tudo pesa", "qualquer tarefa parece enorme", "preciso me arrastar para fazer as coisas"]},
+    {"id": "BAT3", "dimensao": "Exaustão", "texto": "Depois de um dia de trabalho, tenho dificuldade de recuperar minha energia.", "expressoes": ["chego em casa sem energia", "o fim de semana não é suficiente para descansar", "não consigo me recuperar"]},
+    {"id": "BAT4", "dimensao": "Exaustão", "texto": "No trabalho, sinto-me fisicamente exausto(a).", "expressoes": ["corpo cansado", "dor no corpo de tanto cansaço", "fisicamente acabado"]},
+    {"id": "BAT5", "dimensao": "Exaustão", "texto": "Quando acordo de manhã, me falta energia para começar um novo dia de trabalho.", "expressoes": ["já acordo cansada", "não tenho forças para levantar", "acordo pensando que não vou dar conta"]},
+    {"id": "BAT6", "dimensao": "Exaustão", "texto": "Quero ser ativo(a) no trabalho, mas de alguma forma não consigo.", "expressoes": ["quero fazer mas não consigo", "falta força para começar", "travo na hora de agir"]},
+    {"id": "BAT7", "dimensao": "Exaustão", "texto": "Quando me esforço no trabalho, canso rapidamente.", "expressoes": ["canso muito rápido", "qualquer esforço me derruba", "não tenho fôlego para o dia"]},
+    {"id": "BAT8", "dimensao": "Exaustão", "texto": "Ao final do meu dia de trabalho, sinto-me mentalmente exausto(a) e esgotado(a).", "expressoes": ["termino o dia esgotado", "saio do trabalho sem cabeça para nada", "no fim do expediente estou destruído"]},
+    {"id": "BAT9", "dimensao": "Distanciamento", "texto": "Tenho dificuldade de encontrar entusiasmo pelo meu trabalho.", "expressoes": ["perdi a vontade de trabalhar", "não sinto mais prazer no que faço", "o trabalho perdeu o sentido"]},
+    {"id": "BAT10", "dimensao": "Distanciamento", "texto": "No trabalho, não penso muito no que estou fazendo e funciono no piloto automático.", "expressoes": ["estou no automático", "faço as coisas sem pensar", "trabalho como um robô"]},
+    {"id": "BAT11", "dimensao": "Distanciamento", "texto": "Sinto forte aversão ao meu trabalho.", "expressoes": ["não suporto mais meu trabalho", "tenho raiva de ir trabalhar", "odeio pensar no serviço"]},
+    {"id": "BAT12", "dimensao": "Distanciamento", "texto": "Sinto-me indiferente em relação ao meu trabalho.", "expressoes": ["tanto faz", "não me importo mais", "deixei de ligar para o trabalho"]},
+    {"id": "BAT13", "dimensao": "Distanciamento", "texto": "Sou cínico(a) quanto ao que meu trabalho significa para os outros.", "expressoes": ["meu trabalho não serve para ninguém", "ninguém dá valor mesmo", "não faz diferença o que eu faço"]},
+    {"id": "BAT14", "dimensao": "Cognitivo", "texto": "No trabalho, tenho dificuldade de manter o foco.", "expressoes": ["não consigo focar", "perco o foco o tempo todo", "minha atenção não para"]},
+    {"id": "BAT15", "dimensao": "Cognitivo", "texto": "No trabalho, tenho dificuldade de pensar com clareza.", "expressoes": ["minha cabeça está confusa", "não consigo raciocinar", "mente embaralhada"]},
+    {"id": "BAT16", "dimensao": "Cognitivo", "texto": "No trabalho, fico esquecido(a) e distraído(a).", "expressoes": ["esqueço tudo", "esqueço reuniões", "ando muito distraída"]},
+    {"id": "BAT17", "dimensao": "Cognitivo", "texto": "Quando estou trabalhando, tenho dificuldade de me concentrar.", "expressoes": ["não consigo me concentrar", "leio e não entendo", "me distraio com qualquer coisa"]},
+    {"id": "BAT18", "dimensao": "Cognitivo", "texto": "Cometo erros no trabalho porque estou com a cabeça em outras coisas.", "expressoes": ["tenho errado muito", "medo de errar", "cometo erros bobos"]},
+    {"id": "BAT19", "dimensao": "Emocional", "texto": "No trabalho, sinto-me incapaz de controlar minhas emoções.", "expressoes": ["perco o controle", "não consigo segurar o choro", "minhas emoções estão à flor da pele"]},
+    {"id": "BAT20", "dimensao": "Emocional", "texto": "Não me reconheço na forma como reajo emocionalmente no trabalho.", "expressoes": ["não me reconheço", "não sou mais eu", "estou reagindo de um jeito estranho"]},
+    {"id": "BAT21", "dimensao": "Emocional", "texto": "Durante o trabalho, fico irritado(a) quando as coisas não saem do meu jeito.", "expressoes": ["ando sem paciência", "irritado com tudo", "qualquer coisa me tira do sério"]},
+    {"id": "BAT22", "dimensao": "Emocional", "texto": "No trabalho, fico chateado(a) ou triste sem saber por quê.", "expressoes": ["fico triste sem motivo", "choro no trabalho", "ando para baixo sem saber por quê"]},
+    {"id": "BAT23", "dimensao": "Emocional", "texto": "No trabalho, posso reagir de forma exagerada sem querer.", "expressoes": ["exagero nas reações", "explodo com os colegas", "reajo de forma desproporcional"]}
+  ]
+}

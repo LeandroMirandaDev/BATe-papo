@@ -1,0 +1,899 @@
+{
+ "_aviso": "RASCUNHO para revisão da psicóloga do grupo e de falantes de cada região. Expressões e gírias variam muito entre regiões, faixas etárias e grupos; a coluna 'uso' é indicativa. Palavrões e hipérboles são tratados como INTENSIDADE da linguagem, nunca como agressividade, diagnóstico ou risco à vida (risco é verificado à parte, em api/seguranca.py e pelo analista).",
+ "expressoes": [
+  {
+   "padroes": [
+    "no bagaço",
+    "um bagaço"
+   ],
+   "categoria": "giria",
+   "intensidade": "alta",
+   "itens": [
+    "BAT4",
+    "BAT3"
+   ],
+   "equivale": "muito cansado(a) fisicamente",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "um caco",
+    "feito um caco"
+   ],
+   "categoria": "giria",
+   "intensidade": "alta",
+   "itens": [
+    "BAT4",
+    "BAT1"
+   ],
+   "equivale": "exausto(a), sem condições",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "um trapo",
+    "feito um trapo"
+   ],
+   "categoria": "giria",
+   "intensidade": "alta",
+   "itens": [
+    "BAT4",
+    "BAT1"
+   ],
+   "equivale": "exausto(a), sem condições",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "na lona"
+   ],
+   "categoria": "giria",
+   "intensidade": "alta",
+   "itens": [
+    "BAT4"
+   ],
+   "equivale": "esgotado(a), sem forças",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "moído",
+    "moída",
+    "todo moído",
+    "toda moída"
+   ],
+   "categoria": "giria",
+   "intensidade": "alta",
+   "itens": [
+    "BAT4"
+   ],
+   "equivale": "corpo muito cansado, dolorido",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "arrebentado",
+    "arrebentada"
+   ],
+   "categoria": "giria",
+   "intensidade": "alta",
+   "itens": [
+    "BAT4"
+   ],
+   "equivale": "muito cansado(a) fisicamente",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "baqueado",
+    "baqueada"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT4",
+    "BAT3"
+   ],
+   "equivale": "abatido(a), sem energia",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "estropiado",
+    "estropiada"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT4"
+   ],
+   "equivale": "muito cansado(a), maltratado(a) pelo esforço",
+   "uso": "gíria; menos frequente"
+  },
+  {
+   "padroes": [
+    "baleado",
+    "baleada"
+   ],
+   "categoria": "regional",
+   "intensidade": "alta",
+   "itens": [
+    "BAT4"
+   ],
+   "equivale": "muito cansado(a)",
+   "uso": "gíria relatada no Sudeste e no Sul; confirmar com falantes da região"
+  },
+  {
+   "padroes": [
+    "pregado",
+    "pregada"
+   ],
+   "categoria": "giria",
+   "intensidade": "alta",
+   "itens": [
+    "BAT4"
+   ],
+   "equivale": "exausto(a), sem conseguir se mexer",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "capotado",
+    "capotada",
+    "capotei"
+   ],
+   "categoria": "giria",
+   "intensidade": "alta",
+   "itens": [
+    "BAT4",
+    "BAT3"
+   ],
+   "equivale": "desabou de cansaço",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "podre de cansado",
+    "podre de cansada",
+    "podre de cansaço"
+   ],
+   "categoria": "hiperbole",
+   "intensidade": "alta",
+   "itens": [
+    "BAT4",
+    "BAT1"
+   ],
+   "equivale": "muito cansado(a) (exagero de linguagem)",
+   "uso": "hipérbole coloquial"
+  },
+  {
+   "padroes": [
+    "morto de cansado",
+    "morta de cansada",
+    "morto de cansaço",
+    "morta de cansaço",
+    "morrendo de cansaço"
+   ],
+   "categoria": "hiperbole",
+   "intensidade": "alta",
+   "itens": [
+    "BAT4",
+    "BAT1"
+   ],
+   "equivale": "muito cansado(a) (exagero de linguagem; não é, por si, ideação)",
+   "uso": "hipérbole coloquial"
+  },
+  {
+   "padroes": [
+    "cansado de morrer",
+    "cansada de morrer"
+   ],
+   "categoria": "hiperbole",
+   "intensidade": "alta",
+   "itens": [
+    "BAT4"
+   ],
+   "equivale": "muito cansado(a) (exagero de linguagem; atenção ao contexto)",
+   "uso": "hipérbole coloquial"
+  },
+  {
+   "padroes": [
+    "desmaiando de cansaço",
+    "desmaiando de sono"
+   ],
+   "categoria": "hiperbole",
+   "intensidade": "alta",
+   "itens": [
+    "BAT4"
+   ],
+   "equivale": "muito cansado(a) (exagero de linguagem)",
+   "uso": "hipérbole coloquial"
+  },
+  {
+   "padroes": [
+    "sem pilha",
+    "sem bateria",
+    "bateria arriada",
+    "bateria zerada",
+    "descarregado",
+    "descarregada"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT3"
+   ],
+   "equivale": "sem energia, sem conseguir recuperá-la",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "sem gás"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT3"
+   ],
+   "equivale": "sem energia",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "cabeça fritando",
+    "cabeça fervendo",
+    "cabeça explodindo",
+    "cabeça a mil",
+    "mente a mil"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT1"
+   ],
+   "equivale": "mente sobrecarregada, esgotamento mental",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "cabeça cheia"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT1",
+    "BAT17"
+   ],
+   "equivale": "mente sobrecarregada",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "cansado de guerra",
+    "cansada de guerra"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT1",
+    "BAT9"
+   ],
+   "equivale": "desgastado(a) por um longo esforço",
+   "uso": "expressão idiomática"
+  },
+  {
+   "padroes": [
+    "não aguento mais",
+    "nao aguento mais"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT1",
+    "BAT11"
+   ],
+   "equivale": "no limite; pode ser exaustão ou aversão (conferir o contexto)",
+   "uso": "expressão geral"
+  },
+  {
+   "padroes": [
+    "saco cheio"
+   ],
+   "categoria": "baixo_calao",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT11",
+    "BAT9"
+   ],
+   "equivale": "farto(a), sem paciência com o trabalho",
+   "uso": "baixo calão leve, muito comum"
+  },
+  {
+   "padroes": [
+    "não suporto mais",
+    "nao suporto mais"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT11"
+   ],
+   "equivale": "aversão ao trabalho",
+   "uso": "expressão geral"
+  },
+  {
+   "padroes": [
+    "porra de trabalho",
+    "porra de emprego",
+    "porra de serviço",
+    "merda de trabalho",
+    "merda de emprego",
+    "merda de serviço",
+    "bosta de trabalho",
+    "bosta de emprego",
+    "bosta de serviço",
+    "inferno de trabalho",
+    "inferno de emprego"
+   ],
+   "categoria": "baixo_calao",
+   "intensidade": "alta",
+   "itens": [
+    "BAT11"
+   ],
+   "equivale": "aversão ao trabalho",
+   "uso": "baixo calão; xingar o trabalho não indica agressividade contra pessoas"
+  },
+  {
+   "padroes": [
+    "nem aí",
+    "nem ai",
+    "pouco me lixando",
+    "tô pouco ligando",
+    "to pouco ligando",
+    "tanto faz o trabalho"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT9",
+    "BAT13"
+   ],
+   "equivale": "indiferença em relação ao trabalho",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "cagando pro trabalho",
+    "cagando para o trabalho",
+    "cagando pra isso",
+    "pouco me fodendo",
+    "tô me fodendo pro trabalho",
+    "to me fodendo pro trabalho"
+   ],
+   "categoria": "baixo_calao",
+   "intensidade": "alta",
+   "itens": [
+    "BAT13",
+    "BAT9"
+   ],
+   "equivale": "indiferença forte, cinismo em relação ao trabalho",
+   "uso": "baixo calão"
+  },
+  {
+   "padroes": [
+    "piloto automático"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT9",
+    "BAT14"
+   ],
+   "equivale": "trabalha sem envolvimento, no automático",
+   "uso": "expressão geral"
+  },
+  {
+   "padroes": [
+    "sem tesão",
+    "sem tesão pelo trabalho",
+    "sem tesão pra trabalhar"
+   ],
+   "categoria": "baixo_calao",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT9"
+   ],
+   "equivale": "sem entusiasmo, sem desejo de trabalhar",
+   "uso": "baixo calão leve"
+  },
+  {
+   "padroes": [
+    "empurrando com a barriga"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT9"
+   ],
+   "equivale": "fazendo o mínimo, sem entusiasmo",
+   "uso": "expressão idiomática"
+  },
+  {
+   "padroes": [
+    "cumprindo tabela",
+    "cumpro tabela",
+    "só cumpro tabela"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT9",
+    "BAT13"
+   ],
+   "equivale": "faz o mínimo necessário, sem se importar",
+   "uso": "expressão idiomática"
+  },
+  {
+   "padroes": [
+    "só pelo dinheiro",
+    "só pelo salário",
+    "só pelo salario"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT13"
+   ],
+   "equivale": "só trabalha pela remuneração, sem sentido no que faz",
+   "uso": "expressão geral"
+  },
+  {
+   "padroes": [
+    "dando branco",
+    "deu branco",
+    "dá branco",
+    "da branco",
+    "apagão",
+    "deu um apagão"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT14",
+    "BAT17"
+   ],
+   "equivale": "lapsos de memória ou de raciocínio",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "mundo da lua",
+    "avoado",
+    "avoada",
+    "cabeça em outro lugar",
+    "cabeça longe"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT14",
+    "BAT18"
+   ],
+   "equivale": "distraído(a), pensando em outra coisa",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "viajando na maionese",
+    "viajando na reunião"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT14"
+   ],
+   "equivale": "perde o foco, a mente se desvia",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "cabeça travada",
+    "mente travada",
+    "travei",
+    "dando tela azul",
+    "tela azul"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT14",
+    "BAT17"
+   ],
+   "equivale": "dificuldade de raciocinar ou se concentrar",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "fazendo besteira",
+    "pisando na bola",
+    "dando mancada",
+    "errando tudo"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT18"
+   ],
+   "equivale": "cometendo erros no trabalho",
+   "uso": "gíria geral"
+  },
+  {
+   "padroes": [
+    "fiz merda",
+    "só faço merda",
+    "so faco merda",
+    "só faço cagada",
+    "so faco cagada"
+   ],
+   "categoria": "baixo_calao",
+   "intensidade": "alta",
+   "itens": [
+    "BAT18"
+   ],
+   "equivale": "cometendo erros no trabalho",
+   "uso": "baixo calão"
+  },
+  {
+   "padroes": [
+    "perco a cabeça",
+    "perdi a cabeça",
+    "perdendo a cabeça"
+   ],
+   "categoria": "giria",
+   "intensidade": "alta",
+   "itens": [
+    "BAT19",
+    "BAT23"
+   ],
+   "equivale": "perda de controle emocional",
+   "uso": "expressão geral"
+  },
+  {
+   "padroes": [
+    "perco a paciência",
+    "perdi a paciência",
+    "sem paciência nenhuma"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT19"
+   ],
+   "equivale": "irritação, pouca tolerância",
+   "uso": "expressão geral"
+  },
+  {
+   "padroes": [
+    "pavio curto"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT23",
+    "BAT19"
+   ],
+   "equivale": "reage com irritação rápida e desproporcional",
+   "uso": "expressão idiomática"
+  },
+  {
+   "padroes": [
+    "nervos à flor da pele",
+    "à flor da pele",
+    "a flor da pele",
+    "uma pilha de nervos"
+   ],
+   "categoria": "giria",
+   "intensidade": "alta",
+   "itens": [
+    "BAT19"
+   ],
+   "equivale": "emoções difíceis de controlar",
+   "uso": "expressão idiomática"
+  },
+  {
+   "padroes": [
+    "desconto nos outros",
+    "descontando nos outros",
+    "estouro com todo mundo",
+    "estourando com todo mundo",
+    "explodo à toa",
+    "explodo a toa"
+   ],
+   "categoria": "giria",
+   "intensidade": "alta",
+   "itens": [
+    "BAT23",
+    "BAT19"
+   ],
+   "equivale": "reage de forma exagerada com os outros",
+   "uso": "expressão geral"
+  },
+  {
+   "padroes": [
+    "choro à toa",
+    "choro a toa",
+    "choro por tudo",
+    "choro por qualquer coisa",
+    "chorando por qualquer coisa"
+   ],
+   "categoria": "giria",
+   "intensidade": "alta",
+   "itens": [
+    "BAT19"
+   ],
+   "equivale": "choro com pouco estímulo, emoção difícil de conter",
+   "uso": "expressão geral"
+  },
+  {
+   "padroes": [
+    "puto da vida",
+    "puta da vida",
+    "puto com",
+    "puta com",
+    "pê da vida",
+    "p da vida"
+   ],
+   "categoria": "baixo_calao",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT23",
+    "BAT19"
+   ],
+   "equivale": "raiva, irritação (baixo calão usado como intensificador)",
+   "uso": "baixo calão"
+  },
+  {
+   "padroes": [
+    "nem pareço eu",
+    "nem parece eu",
+    "não sou mais eu",
+    "nao sou mais eu",
+    "virei outra pessoa",
+    "irreconhecível",
+    "irreconhecivel"
+   ],
+   "categoria": "giria",
+   "intensidade": "alta",
+   "itens": [
+    "BAT20",
+    "BAT23"
+   ],
+   "equivale": "não se reconhece nas próprias reações",
+   "uso": "expressão geral"
+  },
+  {
+   "padroes": [
+    "dei um piti",
+    "dei piti",
+    "tive um piti"
+   ],
+   "categoria": "regional",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT23"
+   ],
+   "equivale": "reação emocional exagerada",
+   "uso": "gíria; mais comum em algumas regiões; confirmar"
+  },
+  {
+   "padroes": [
+    "surtando",
+    "surtei",
+    "tô surtando",
+    "to surtando"
+   ],
+   "categoria": "hiperbole",
+   "intensidade": "alta",
+   "itens": [
+    "BAT19",
+    "BAT23"
+   ],
+   "equivale": "perda de controle emocional (exagero de linguagem; não é diagnóstico)",
+   "uso": "hipérbole coloquial"
+  },
+  {
+   "padroes": [
+    "pirando",
+    "ficando maluco",
+    "ficando maluca"
+   ],
+   "categoria": "hiperbole",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT19"
+   ],
+   "equivale": "sensação de perder o controle (exagero de linguagem; não é diagnóstico)",
+   "uso": "hipérbole coloquial"
+  },
+  {
+   "padroes": [
+    "cabeça de peneira",
+    "cabeça virou uma peneira",
+    "memória de peneira",
+    "cabeça virou peneira"
+   ],
+   "categoria": "giria",
+   "intensidade": "moderada",
+   "itens": [
+    "BAT14",
+    "BAT17"
+   ],
+   "equivale": "esquece as coisas com facilidade",
+   "uso": "gíria geral"
+  }
+ ],
+ "intensificadores": [
+  {
+   "expressao": "pra burro",
+   "grau": "forte",
+   "nota": "intensificador muito comum; reforça o que vem antes"
+  },
+  {
+   "expressao": "pra caramba",
+   "grau": "leve",
+   "nota": "intensificador"
+  },
+  {
+   "expressao": "pra caralho",
+   "grau": "forte",
+   "nota": "intensificador (baixo calão)"
+  },
+  {
+   "expressao": "pra cacete",
+   "grau": "forte",
+   "nota": "intensificador (baixo calão leve)"
+  },
+  {
+   "expressao": "pra porra",
+   "grau": "forte",
+   "nota": "intensificador (baixo calão)"
+  },
+  {
+   "expressao": "pra danar",
+   "grau": "forte",
+   "nota": "intensificador; comum no Nordeste e em outras regiões"
+  },
+  {
+   "expressao": "pra valer",
+   "grau": "leve",
+   "nota": "intensificador"
+  },
+  {
+   "expressao": "demais da conta",
+   "grau": "forte",
+   "nota": "intensificador; comum em algumas regiões"
+  },
+  {
+   "expressao": "horrores",
+   "grau": "forte",
+   "nota": "intensificador"
+  },
+  {
+   "expressao": "de matar",
+   "grau": "forte",
+   "nota": "intensificador em exagero de linguagem (ex.: \"cansaço de matar\"); não é ideação"
+  },
+  {
+   "expressao": "de lascar",
+   "grau": "forte",
+   "nota": "intensificador; comum no Nordeste"
+  }
+ ],
+ "palavroes": [
+  {
+   "termo": "porra",
+   "grau": "forte",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "caralho",
+   "grau": "forte",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "merda",
+   "grau": "forte",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "bosta",
+   "grau": "forte",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "foda",
+   "grau": "forte",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "fodido",
+   "grau": "forte",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "fodida",
+   "grau": "forte",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "foder",
+   "grau": "forte",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "fodendo",
+   "grau": "forte",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "cacete",
+   "grau": "leve",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "puta",
+   "grau": "forte",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "puto",
+   "grau": "forte",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "pqp",
+   "grau": "forte",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "puta que pariu",
+   "grau": "forte",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "cagada",
+   "grau": "forte",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "inferno",
+   "grau": "leve",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "caramba",
+   "grau": "leve",
+   "funcao": "intensificação ou expressão de irritação; por si só não indica agressividade nem risco"
+  },
+  {
+   "termo": "porcaria",
+   "grau": "leve",
+   "funcao": "expressão de desagrado; por si só não indica agressividade nem risco"
+  }
+ ],
+ "trabalho": [
+  "trampo",
+  "batente",
+  "labuta",
+  "firma",
+  "bico",
+  "emprego",
+  "serviço",
+  "expediente",
+  "plantão",
+  "turno",
+  "patrão",
+  "chefe",
+  "encarregado"
+ ]
+}

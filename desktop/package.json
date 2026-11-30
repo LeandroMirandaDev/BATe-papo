@@ -1,0 +1,32 @@
+{
+  "name": "bat-pre-consulta-v2",
+  "version": "3.1.0",
+  "description": "BATe-papo: apoio a profissionais de psicologia (BAT-12, agentes LangGraph, MCP, n8n)",
+  "main": "main.js",
+  "scripts": {
+    "build": "vite build",
+    "start": "vite build && electron .",
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && cross-env BAT_VITE_URL=http://localhost:5173 electron .\"",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^6.7.2",
+    "@fortawesome/free-solid-svg-icons": "^6.7.2",
+    "@fortawesome/react-fontawesome": "^0.2.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.8",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.1",
+    "jsdom": "^25.0.1",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.9",
+    "wait-on": "^8.0.1"
+  }
+}

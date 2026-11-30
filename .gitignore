@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+dados/*.db
+tests/*.db
+desktop/node_modules/
+.pytest_cache/
+desktop/ui-dist/
+dados/*.db-wal
+dados/*.db-shm
+tests/*.db-wal
+tests/*.db-shm

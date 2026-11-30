@@ -1,0 +1,19 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlmodel>=0.0.22
+python-dotenv>=1.0
+httpx>=0.27
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.4
+# IA: LangChain (cliente da API da Anthropic), LangGraph (grafo dos agentes) e MCP (ferramentas dos agentes)
+anthropic>=0.40
+langchain-anthropic>=1.0
+langchain-core>=1.0
+langgraph>=1.0
+mcp>=1.9,<2
+# RAG (embeddings). Sem ele, o sistema usa TF-IDF; com ele, a busca por similaridade fica mais precisa
+sentence-transformers>=3.0
+pypdf>=4.0
+streamlit>=1.38
+pytest>=8.0

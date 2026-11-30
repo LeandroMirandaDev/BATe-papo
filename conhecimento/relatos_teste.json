@@ -1,0 +1,17 @@
+{
+  "_aviso": "RASCUNHO: relatos fictícios para avaliar o RAG de itens. A psicóloga do grupo deve revisar os rótulos e acrescentar casos (meta: 30 a 40).",
+  "casos": [
+    {"relato": "Chego em casa sem energia nenhuma e já acordo cansada no dia seguinte.", "dimensoes": ["Exaustão"]},
+    {"relato": "Tudo no trabalho virou um peso enorme, qualquer tarefa me derruba.", "dimensoes": ["Exaustão"]},
+    {"relato": "Perdi a vontade de trabalhar, faço tudo no automático.", "dimensoes": ["Distanciamento"]},
+    {"relato": "Sinceramente, tanto faz o que acontece na empresa, deixei de ligar.", "dimensoes": ["Distanciamento"]},
+    {"relato": "Esqueço reuniões e leio o mesmo e-mail três vezes sem entender.", "dimensoes": ["Cognitivo"]},
+    {"relato": "Tenho cometido erros bobos porque minha cabeça está longe.", "dimensoes": ["Cognitivo"]},
+    {"relato": "Ando explodindo com os colegas por qualquer coisa.", "dimensoes": ["Emocional"]},
+    {"relato": "Às vezes choro no banheiro do trabalho e nem sei por quê.", "dimensoes": ["Emocional"]},
+    {"relato": "Estou exausto e não consigo mais me concentrar em nada.", "dimensoes": ["Exaustão", "Cognitivo"]},
+    {"relato": "Odeio ter que ir trabalhar e fico irritado o dia inteiro.", "dimensoes": ["Distanciamento", "Emocional"]},
+    {"relato": "Minha mente parece embaralhada e meu corpo vive dolorido de cansaço.", "dimensoes": ["Cognitivo", "Exaustão"]},
+    {"relato": "Não me reconheço mais, reajo de um jeito que não é meu.", "dimensoes": ["Emocional"]}
+  ]
+}

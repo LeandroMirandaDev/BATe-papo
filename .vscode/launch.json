@@ -1,0 +1,46 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API (FastAPI, depuração)",
+      "type": "debugpy", "request": "launch", "module": "uvicorn",
+      "args": ["api.main:app", "--reload", "--port", "8000"],
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env", "justMyCode": true
+    },
+    {
+      "name": "Painel técnico (Streamlit)",
+      "type": "debugpy", "request": "launch", "module": "streamlit",
+      "args": ["run", "painel/app.py"], "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Servidor MCP (stdio)",
+      "type": "debugpy", "request": "launch", "module": "api.mcp_servidor",
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Exportar grafo LangGraph (Mermaid)",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/scripts/exportar_grafo.py",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Avaliar linguagem regional e risco",
+      "type": "debugpy", "request": "launch", "module": "avaliacao.avaliar_linguagem",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Avaliar RAG (embeddings × palavras-chave)",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/scripts/avaliar_rag.py",
+      "cwd": "${workspaceFolder}", "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "App desktop (Electron, usando a API em depuração)",
+      "type": "node", "request": "launch", "cwd": "${workspaceFolder}/desktop",
+      "runtimeExecutable": "${workspaceFolder}/desktop/node_modules/.bin/electron",
+      "windows": { "runtimeExecutable": "${workspaceFolder}/desktop/node_modules/.bin/electron.cmd" },
+      "preLaunchTask": "Compilar interface", "args": ["."], "env": { "BAT_API_EXTERNA": "1" }
+    }
+  ],
+  "compounds": [
+    { "name": "Tudo: API + app desktop", "configurations": ["API (FastAPI, depuração)", "App desktop (Electron, usando a API em depuração)"] }
+  ]
+}

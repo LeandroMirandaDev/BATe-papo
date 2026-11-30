@@ -1,0 +1,251 @@
+{
+  "name": "BATe-papo · Pesquisa PubMed",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pre-consulta/pesquisa-pubmed",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Webhook pesquisa",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "pre-consulta-pesquisa-pubmed"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Valida a entrada (lista branca): só termos de busca fixos; nada de relato nem dados do paciente.\nconst corpo = $input.first().json.body || {};\nconst consultas = Array.isArray(corpo.consultas) ? corpo.consultas : [];\nconst limpas = consultas\n  .filter(c => c && typeof c.termo === 'string' && c.termo.length > 0 && c.termo.length <= 600)\n  .slice(0, 6)\n  .map(c => ({ dimensao: String(c.dimensao || 'geral').slice(0, 40), termo: c.termo }));\nif (limpas.length === 0) { throw new Error('nenhuma consulta válida'); }\nconst maxArtigos = Math.min(Math.max(parseInt(corpo.max_artigos) || 5, 1), 10);\nconst anos = Math.min(Math.max(parseInt(corpo.anos) || 5, 1), 20);\nconst REVISOES = '(review[pt] OR \"systematic review\"[pt] OR meta-analysis[pt]) AND hasabstract';\nreturn limpas.map(c => ({ json: {\n  dimensao: c.dimensao, termo: `${c.termo} AND ${REVISOES}`, retmax: Math.max(2, Math.floor(maxArtigos / limpas.length) + 1),\n  reldate: anos * 365, maxArtigos, tool: String(corpo.tool || 'pre-consulta').slice(0, 40), email: String(corpo.email || '').slice(0, 80) } }));"
+      },
+      "name": "Montar buscas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "db",
+              "value": "pubmed"
+            },
+            {
+              "name": "term",
+              "value": "={{ $json.termo }}"
+            },
+            {
+              "name": "retmax",
+              "value": "={{ $json.retmax }}"
+            },
+            {
+              "name": "retmode",
+              "value": "json"
+            },
+            {
+              "name": "sort",
+              "value": "relevance"
+            },
+            {
+              "name": "datetype",
+              "value": "pdat"
+            },
+            {
+              "name": "reldate",
+              "value": "={{ $json.reldate }}"
+            },
+            {
+              "name": "tool",
+              "value": "={{ $json.tool }}"
+            },
+            {
+              "name": "email",
+              "value": "={{ $json.email }}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 400
+            }
+          }
+        }
+      },
+      "name": "ESearch PubMed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Junta os PMIDs de todas as buscas (sem repetir) e guarda de qual dimensão veio cada um.\nconst itens = $input.all();\nconst montados = $('Montar buscas').all();\nconst dimDe = {}; const pmids = [];\nitens.forEach((it, i) => {\n  const lista = (it.json.esearchresult && it.json.esearchresult.idlist) || [];\n  lista.forEach(p => { if (!(p in dimDe)) { dimDe[p] = montados[i].json.dimensao; pmids.push(p); } });\n});\nconst maxArtigos = montados[0].json.maxArtigos;\nconst escolhidos = pmids.slice(0, maxArtigos + 2);\nreturn [{ json: { pmids: escolhidos, dimDe, maxArtigos, id: escolhidos.join(','), tool: montados[0].json.tool, email: montados[0].json.email } }];"
+      },
+      "name": "Juntar PMIDs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "db",
+              "value": "pubmed"
+            },
+            {
+              "name": "id",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "name": "rettype",
+              "value": "abstract"
+            },
+            {
+              "name": "retmode",
+              "value": "xml"
+            },
+            {
+              "name": "tool",
+              "value": "={{ $json.tool }}"
+            },
+            {
+              "name": "email",
+              "value": "={{ $json.email }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "name": "EFetch PubMed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Lê o XML do EFetch como TEXTO (não converte para JSON: a conversão perderia a ordem de trechos como <i>not</i>,\n// e uma negação fora do lugar muda o sentido do resumo). Devolve só artigos com resumo, no formato do cliente Python.\nconst base = $('Juntar PMIDs').first().json;\nconst xml = String($input.first().json.data || '');\nconst ent = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '\"', '&apos;': \"'\", '&#39;': \"'\" };\nconst dec = s => s.replace(/&(amp|lt|gt|quot|apos|#39);/g, m => ent[m])\n  .replace(/&#(\\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16)));\nconst limpo = s => dec(s.replace(/<[^>]+>/g, '')).replace(/\\s+/g, ' ').trim();\nconst um = (t, re) => { const m = t.match(re); return m ? m[1] : ''; };\nconst lista = [];\nfor (const bloco of (xml.match(/<PubmedArticle>[\\s\\S]*?<\\/PubmedArticle>/g) || [])) {\n  const partes = [...bloco.matchAll(/<AbstractText([^>]*)>([\\s\\S]*?)<\\/AbstractText>/g)].map(m => {\n    const rot = um(m[1], /Label=\"([^\"]*)\"/); const t = limpo(m[2]);\n    return t ? (rot ? rot.charAt(0).toUpperCase() + rot.slice(1).toLowerCase() + ': ' + t : t) : '';\n  }).filter(Boolean);\n  if (!partes.length) continue;\n  const pmid = um(bloco, /<MedlineCitation[^>]*>\\s*<PMID[^>]*>(\\d+)<\\/PMID>/);\n  const sobrenomes = [...bloco.matchAll(/<Author[ >][\\s\\S]*?<\\/Author>/g)].map(m => limpo(um(m[0], /<LastName>([\\s\\S]*?)<\\/LastName>/))).filter(Boolean);\n  const tipos = [...bloco.matchAll(/<PublicationType[^>]*>([\\s\\S]*?)<\\/PublicationType>/g)].map(m => limpo(m[1]));\n  const tipo = ['Systematic Review', 'Meta-Analysis', 'Review', 'Randomized Controlled Trial'].find(t => tipos.includes(t)) || tipos[0] || '';\n  const ano = um(bloco, /<PubDate>[\\s\\S]*?<Year>(\\d{4})<\\/Year>/) || um(bloco, /<ArticleDate[^>]*>[\\s\\S]*?<Year>(\\d{4})<\\/Year>/)\n    || um(bloco, /<MedlineDate>(\\d{4})/);\n  lista.push({ pmid, titulo: limpo(um(bloco, /<ArticleTitle[^>]*>([\\s\\S]*?)<\\/ArticleTitle>/)), resumo: partes.join('\\n'), ano,\n    revista: limpo(um(bloco, /<Journal>[\\s\\S]*?<Title>([\\s\\S]*?)<\\/Title>/)),\n    autores: sobrenomes.length ? sobrenomes[0] + (sobrenomes.length > 1 ? ' et al.' : '') : '', tipo, dimensao: base.dimDe[pmid] || 'geral' });\n}\nlista.sort((a, b) => base.pmids.indexOf(a.pmid) - base.pmids.indexOf(b.pmid));\nreturn [{ json: { artigos: lista.slice(0, base.maxArtigos), erro: '' } }];"
+      },
+      "name": "Mapear artigos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "name": "Responder",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook pesquisa": {
+      "main": [
+        [
+          {
+            "node": "Montar buscas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar buscas": {
+      "main": [
+        [
+          {
+            "node": "ESearch PubMed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ESearch PubMed": {
+      "main": [
+        [
+          {
+            "node": "Juntar PMIDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar PMIDs": {
+      "main": [
+        [
+          {
+            "node": "EFetch PubMed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "EFetch PubMed": {
+      "main": [
+        [
+          {
+            "node": "Mapear artigos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mapear artigos": {
+      "main": [
+        [
+          {
+            "node": "Responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
